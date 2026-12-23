@@ -1,0 +1,49 @@
+[project]
+name = "orgtree"
+version = "0.1.0"
+description = "Импорт иерархии офисов в PostgreSQL и поиск сотрудников офиса"
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg[binary]==3.3.11",
+    "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "autoflake==2.4.0",
+    "black==26.12.0",
+    "isort==9.0.2",
+    "mypy==2.5.0",
+    "pylint==4.2.1",
+    "pytest==9.2.0",
+]
+
+[project.scripts]
+orgtree = "orgtree.__main__:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["orgtree*"]
+
+[tool.setuptools.package-data]
+orgtree = ["infrastructure/db/versions/*.sql"]
+
+[tool.autoflake]
+in-place = true
+recursive = true
+remove-all-unused-imports = true
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"
+line_length = 120
+
+[tool.pylint]
+max-line-length = 120
+output-format = "colorized"
+disable = [ "C0114" ]

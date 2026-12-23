@@ -1,0 +1,1 @@
+CREATE INDEX nodes_parent_id_idx ON nodes(parent_id);
