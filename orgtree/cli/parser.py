@@ -1,8 +1,10 @@
-import getpass
 import os
-from argparse import ArgumentDefaultsHelpFormatter, ArgumentParser, Namespace, RawDescriptionHelpFormatter
-
-from orgtree.cli.error_handlers import exit_error
+from argparse import (
+    ArgumentDefaultsHelpFormatter,
+    ArgumentParser,
+    Namespace,
+    RawDescriptionHelpFormatter,
+)
 
 
 class _HelpFormatter(ArgumentDefaultsHelpFormatter, RawDescriptionHelpFormatter):
@@ -16,10 +18,7 @@ def parse_args() -> Namespace:
     _add_connection_arguments(parser)
     _add_commands(parser)
 
-    args = parser.parse_args()
-    args.password = _read_password()
-
-    return args
+    return parser.parse_args()
 
 
 def _create_parser() -> ArgumentParser:
@@ -35,13 +34,12 @@ def _create_parser() -> ArgumentParser:
             "Примеры:\n"
             "  orgtree import contrib/tree.json\n"
             "  orgtree --port 5433 find 3\n"
-            "  orgtree import - < contrib/tree.json\n"
+            "  orgtree import < contrib/tree.json\n"
             "\n"
             "Справка по команде:\n"
             "  orgtree import --help\n"
             "  orgtree find --help\n"
             "\n"
-            "Пароль запрашивается скрытым вводом. Для запуска без терминала задайте PGPASSWORD."
         ),
         formatter_class=_HelpFormatter,
     )
@@ -50,8 +48,8 @@ def _create_parser() -> ArgumentParser:
 def _add_connection_arguments(parser: ArgumentParser) -> None:
     """Добавляет параметры подключения к PostgreSQL.
 
-    Значения по умолчанию берутся из PGHOST, PGPORT, PGUSER и PGDATABASE, если переменные заданы.
-    Пароль читается отдельно: из PGPASSWORD или скрытым вводом.
+    Значения по умолчанию берутся из PGHOST, PGPORT, PGUSER и PGDATABASE,
+    если переменные заданы. Явный флаг командной строки имеет приоритет.
     """
 
     connection = parser.add_argument_group("подключение к PostgreSQL")
@@ -66,7 +64,7 @@ def _add_connection_arguments(parser: ArgumentParser) -> None:
         "--port",
         type=int,
         default=int(os.environ.get("PGPORT", "5432")),
-        help="порт PostgreSQL, можно задать через PGPORT; для Compose с хоста обычно 5433",
+        help="порт PostgreSQL, можно задать через PGPORT",
         metavar="PORT",
     )
     connection.add_argument(
@@ -83,23 +81,6 @@ def _add_connection_arguments(parser: ArgumentParser) -> None:
         help="имя базы данных, можно задать через PGDATABASE",
         metavar="DB",
     )
-
-
-def _read_password() -> str:
-    """Возвращает пароль из PGPASSWORD или читает его скрытым вводом в терминале.
-
-    Введённые символы не отображаются. Если терминал недоступен и PGPASSWORD не задан,
-    команда завершается с ошибкой.
-    """
-
-    password = os.environ.get("PGPASSWORD")
-    if password is not None:
-        return password
-
-    try:
-        return getpass.getpass("Пароль PostgreSQL: ")
-    except EOFError:
-        exit_error("Не удалось прочитать пароль. Задайте PGPASSWORD или запустите команду в терминале")
 
 
 def _add_commands(parser: ArgumentParser) -> None:
