@@ -1,15 +1,14 @@
 import pytest
 
-from orgtree.domain.hierarchy import (
+from orgtree.domain.errors import (
     DuplicateNodeError,
     HierarchyCycleError,
     InvalidHierarchyTypeOrderError,
     InvalidRootTypeError,
-    Node,
-    NodeType,
     ParentNodeNotFoundError,
-    validate_hierarchy,
 )
+from orgtree.domain.hierarchy import validate_hierarchy
+from orgtree.domain.node import Node, NodeType
 
 
 def test_accepts_office_department_employee_chain() -> None:

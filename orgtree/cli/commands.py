@@ -10,7 +10,7 @@ from orgtree.application.services import find_office_colleague_names, import_nod
 from orgtree.cli.config import create_database_config
 from orgtree.cli.error_handlers import exit_error, exit_validation_error
 from orgtree.cli.formatters import node_type_name
-from orgtree.domain.hierarchy import (
+from orgtree.domain.errors import (
     DuplicateNodeError,
     HierarchyCycleError,
     InvalidHierarchyTypeOrderError,
