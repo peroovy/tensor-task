@@ -4,13 +4,13 @@ SOURCES := $(ORGTREE_SRC) tests integration-tests
 VENV_DIR := .venv
 BIN_DIR := $(VENV_DIR)/bin
 
-.PHONY: install uninstall venv dep dev-dep lint mypy format test test-unit test-integration
+.PHONY: install uninstall venv dep dev-dep lint mypy format test test-unit test-integration postgres stop-postgres
 
 install:
-	pip install .
+	pipx install .
 
 uninstall:
-	pip uninstall $(ORGTREE_SRC)
+	pipx uninstall $(ORGTREE_SRC)
 
 venv:
 	python3 -m venv $(VENV_DIR)
@@ -46,3 +46,15 @@ test-integration:
 	$$compose build; \
 	$$compose up --wait -d postgres; \
 	$$compose run --rm --no-deps tests
+
+postgres:
+	docker run --rm -d \
+		--name orgtree-postgres \
+		-e POSTGRES_USER=postgres \
+		-e POSTGRES_PASSWORD=postgres \
+		-e POSTGRES_DB=postgres \
+		-p 5432:5432 \
+	postgres:10.23-alpine3.16
+
+stop-postgres:
+	docker stop orgtree-postgres
