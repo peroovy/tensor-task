@@ -11,12 +11,6 @@ def replace_nodes(connection: Connection, nodes: list[Node]) -> None:
     Сначала очищает таблицу, затем вставляет все узлы в одной транзакции.
     """
 
-    query = f"""
-        INSERT INTO {_NODES_TABLE} (id, parent_id, name, type)
-        VALUES (%s, %s, %s, %s)
-    """
-    params = ((node.id, node.parent_id, node.name, node.type.value) for node in nodes)
-
     with connection.transaction(), connection.cursor() as cursor:
         cursor.execute(f"TRUNCATE TABLE {_NODES_TABLE}")
 
@@ -56,7 +50,7 @@ def find_office_colleagues(connection: Connection, employee_id: int) -> list[Nod
             FROM {_NODES_TABLE}
             WHERE id = %(id)s AND type = %(employee)s
 
-            UNION
+            UNION ALL
 
             SELECT n.id, n.parent_id
             FROM ancestors a
@@ -68,7 +62,7 @@ def find_office_colleagues(connection: Connection, employee_id: int) -> list[Nod
             JOIN {_NODES_TABLE} n ON n.id = a.id
             WHERE a.parent_id IS NULL
 
-            UNION
+            UNION ALL
 
             SELECT n.id, n.parent_id, n.name, n.type
             FROM subtree s
