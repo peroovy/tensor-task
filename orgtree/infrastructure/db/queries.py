@@ -19,7 +19,12 @@ def replace_nodes(connection: Connection, nodes: list[Node]) -> None:
 
     with connection.transaction(), connection.cursor() as cursor:
         cursor.execute(f"TRUNCATE TABLE {_NODES_TABLE}")
-        cursor.executemany(query, params)
+
+        with cursor.copy(f"COPY {_NODES_TABLE} (id, parent_id, name, type) FROM STDIN") as copy:
+            for node in nodes:
+                copy.write_row((node.id, node.parent_id, node.name, node.type.value))
+
+        cursor.execute(f"ANALYZE {_NODES_TABLE}")
 
 
 def find_node(connection: Connection, node_id: int) -> Node | None:
