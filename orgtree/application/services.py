@@ -50,6 +50,4 @@ def find_office_colleague_names(database: DatabaseConfig, employee_id: int) -> l
         if node.type != NodeType.EMPLOYEE:
             raise NodeIsNotEmployeeError(node_id=node.id, node_type=node.type)
 
-        nodes = find_office_colleagues(connection, employee_id)
-
-        return [item.name for item in nodes]
+        return find_office_colleagues(connection, employee_id)

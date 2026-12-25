@@ -37,11 +37,11 @@ def find_node(connection: Connection, node_id: int) -> Node | None:
     return Node(id=row[0], parent_id=row[1], name=row[2], type=NodeType(row[3])) if row else None
 
 
-def find_office_colleagues(connection: Connection, employee_id: int) -> list[Node]:
-    """Возвращает всех сотрудников офиса, которому принадлежит указанный сотрудник.
+def find_office_colleagues(connection: Connection, employee_id: int) -> list[str]:
+    """Возвращает имена всех сотрудников офиса, которому принадлежит указанный сотрудник.
 
     Если узел с employee_id отсутствует или не является сотрудником, возвращает пустой список.
-    Сотрудники отсортированы по id.
+    Имена отсортированы по id сотрудника.
     """
 
     query = f"""
@@ -69,7 +69,7 @@ def find_office_colleagues(connection: Connection, employee_id: int) -> list[Nod
             JOIN {_NODES_TABLE} n ON n.parent_id = s.id
             WHERE s.type <> %(employee)s
         )
-        SELECT id, parent_id, name, type
+        SELECT name
         FROM subtree
         WHERE type = %(employee)s
         ORDER BY id
@@ -81,4 +81,4 @@ def find_office_colleagues(connection: Connection, employee_id: int) -> list[Nod
 
     with connection.cursor() as cursor:
         cursor.execute(query, params)
-        return [Node(id=row[0], parent_id=row[1], name=row[2], type=NodeType(row[3])) for row in cursor.fetchall()]
+        return [row[0] for row in cursor.fetchall()]
