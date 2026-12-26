@@ -6,7 +6,7 @@
 
 Проверяются каталоги `orgtree`, `tests` и `integration-tests`. Настройки инструментов заданы в `pyproject.toml`.
 
-## Линтеры и типы
+## Анализаторы кода
 
 | Инструмент | Версия | Зачем нужен |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ make test-integration
 
 ## CI
 
-Workflow `.github/workflows/ci.yml` запускается на `push` и `pull_request`, если изменились исходники приложения, тесты или файлы, от которых зависят проверки: `orgtree/`, `tests/`, `integration-tests/`, `pyproject.toml`, `Makefile`, `Dockerfile`, `docker-compose.integration-test.yaml`, `.dockerignore` и сам workflow. Правки одной документации CI не запускают. Runner: `ubuntu-26.04`, Python 3.11.
+Workflow `.github/workflows/ci.yml` запускается на `push` и `pull_request`, если изменились исходники приложения, тестов и сам workflow.
 
 | Job | Что делает |
 | --- | --- |
