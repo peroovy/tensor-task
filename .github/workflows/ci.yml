@@ -2,7 +2,27 @@ name: CI
 
 on:
   push:
+    paths:
+      - "orgtree/**"
+      - "tests/**"
+      - "integration-tests/**"
+      - "pyproject.toml"
+      - "Makefile"
+      - "Dockerfile"
+      - "docker-compose.integration-test.yaml"
+      - ".dockerignore"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths:
+      - "orgtree/**"
+      - "tests/**"
+      - "integration-tests/**"
+      - "pyproject.toml"
+      - "Makefile"
+      - "Dockerfile"
+      - "docker-compose.integration-test.yaml"
+      - ".dockerignore"
+      - ".github/workflows/ci.yml"
 
 permissions:
   contents: read
