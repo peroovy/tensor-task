@@ -9,16 +9,21 @@ from orgtree.domain.node import Node, NodeType
 
 
 def validate_hierarchy(nodes: list[Node]) -> None:
-    """Проверяет, что список узлов образует корректный лес офисов, отделов и сотрудников.
+    """Проверяет, что список узлов образует корректный лес офисов,
+    отделов и сотрудников.
 
-    Допускаются несколько корневых офисов, вложенные отделы и произвольный порядок узлов.
+    Допускаются несколько корневых офисов, вложенные отделы
+    и произвольный порядок узлов.
     Пустой список считается корректным.
 
     Raises:
-        DuplicateNodeError: если среди узлов есть повторяющийся идентификатор.
+        DuplicateNodeError: если среди узлов есть повторяющийся
+            идентификатор.
         InvalidRootTypeError: если корневой узел не является офисом.
-        ParentNodeNotFoundError: если parent_id ссылается на отсутствующий узел.
-        InvalidHierarchyTypeOrderError: если тип потомка недопустим для типа родителя.
+        ParentNodeNotFoundError: если parent_id ссылается
+            на отсутствующий узел.
+        InvalidHierarchyTypeOrderError: если тип потомка недопустим
+            для типа родителя.
         HierarchyCycleError: если в цепочке parent_id обнаружен цикл.
     """
 
@@ -42,11 +47,15 @@ def _validate_roots_are_offices(nodes: list[Node]) -> None:
             raise InvalidRootTypeError(node_id=node.id, node_type=node.type)
 
 
-def _validate_parents_exist(nodes: list[Node], nodes_by_id: dict[int, Node]) -> None:
-    """Проверяет, что parent_id каждого некорневого узла указывает на существующий узел.
+def _validate_parents_exist(
+    nodes: list[Node], nodes_by_id: dict[int, Node]
+) -> None:
+    """Проверяет, что parent_id каждого некорневого узла указывает
+    на существующий узел.
 
     Raises:
-        ParentNodeNotFoundError: если parent_id ссылается на отсутствующий узел.
+        ParentNodeNotFoundError: если parent_id ссылается
+            на отсутствующий узел.
     """
 
     for child in nodes:
@@ -60,14 +69,18 @@ def _validate_parents_exist(nodes: list[Node], nodes_by_id: dict[int, Node]) -> 
             )
 
 
-def _validate_parent_child_types(nodes: list[Node], nodes_by_id: dict[int, Node]) -> None:
+def _validate_parent_child_types(
+    nodes: list[Node], nodes_by_id: dict[int, Node]
+) -> None:
     """Проверяет допустимый порядок типов между родителем и потомком.
 
-    Отдел может быть потомком офиса или другого отдела. Сотрудник может быть потомком только отдела.
+    Отдел может быть потомком офиса или другого отдела.
+    Сотрудник может быть потомком только отдела.
     Офис не может иметь родителя.
 
     Raises:
-        InvalidHierarchyTypeOrderError: если тип потомка недопустим для типа родителя.
+        InvalidHierarchyTypeOrderError: если тип потомка недопустим
+            для типа родителя.
     """
 
     for child in nodes:
@@ -76,7 +89,10 @@ def _validate_parent_child_types(nodes: list[Node], nodes_by_id: dict[int, Node]
 
         parent = nodes_by_id[child.parent_id]
 
-        if not (child.type - parent.type == 1 or child.type == parent.type == NodeType.DEPARTMENT):
+        if not (
+            child.type - parent.type == 1
+            or child.type == parent.type == NodeType.DEPARTMENT
+        ):
             raise InvalidHierarchyTypeOrderError(
                 child_id=child.id,
                 child_type=child.type,

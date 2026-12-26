@@ -7,8 +7,12 @@ from argparse import (
 )
 
 
-class _HelpFormatter(ArgumentDefaultsHelpFormatter, RawDescriptionHelpFormatter):
-    """Показывает значения по умолчанию и сохраняет переносы строк в описании."""
+class _HelpFormatter(
+    ArgumentDefaultsHelpFormatter, RawDescriptionHelpFormatter
+):
+    """Показывает значения по умолчанию
+    и сохраняет переносы строк в описании.
+    """
 
 
 def parse_args() -> Namespace:
@@ -27,8 +31,9 @@ def _create_parser() -> ArgumentParser:
     return ArgumentParser(
         prog="orgtree",
         description=(
-            "Импортирует иерархию офисов, отделов и сотрудников из JSON в PostgreSQL "
-            "и находит всех сотрудников офиса по идентификатору сотрудника."
+            "Импортирует иерархию офисов, отделов и сотрудников "
+            "из JSON в PostgreSQL и находит всех сотрудников офиса "
+            "по идентификатору сотрудника."
         ),
         epilog=(
             "Примеры:\n"
@@ -97,8 +102,10 @@ def _add_commands(parser: ArgumentParser) -> None:
         "import",
         help="загрузить иерархию из JSON в базу данных",
         description=(
-            "Читает JSON-массив узлов и полностью заменяет содержимое таблицы nodes. "
-            "Если source не указан или равен '-', данные читаются из stdin."
+            "Читает JSON-массив узлов и полностью заменяет "
+            "содержимое таблицы nodes. "
+            "Если source не указан или равен '-', данные читаются "
+            "из stdin."
         ),
         epilog=(
             "Примеры:\n"
@@ -120,10 +127,16 @@ def _add_commands(parser: ArgumentParser) -> None:
         "find",
         help="вывести сотрудников офиса по идентификатору сотрудника",
         description=(
-            "По идентификатору сотрудника находит его офис и печатает имена всех "
-            "сотрудников этого офиса через запятую."
+            "По идентификатору сотрудника находит его офис "
+            "и печатает имена всех сотрудников этого офиса "
+            "через запятую."
         ),
-        epilog=("Пример:\n  orgtree --port 5433 find 3\nРезультат:\n  Иванов, Сидоров, Петров"),
+        epilog=(
+            "Пример:\n"
+            "  orgtree --port 5433 find 3\n"
+            "Результат:\n"
+            "  Иванов, Сидоров, Петров"
+        ),
         formatter_class=_HelpFormatter,
     )
     find_parser.add_argument(

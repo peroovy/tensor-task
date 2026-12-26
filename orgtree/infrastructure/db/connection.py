@@ -25,8 +25,9 @@ def open_connection(config: DatabaseConfig) -> Iterator[Connection]:
     Таймаут установки соединения составляет 5 секунд.
 
     Raises:
-        DatabaseError: если сервер недоступен, истек таймаут, отклонены учётные данные
-            или соединение завершилось ошибкой драйвера.
+        DatabaseError: если сервер недоступен, истек таймаут,
+            отклонены учётные данные или соединение завершилось
+            ошибкой драйвера.
     """
 
     try:
@@ -45,4 +46,6 @@ def open_connection(config: DatabaseConfig) -> Iterator[Connection]:
         with connection:
             yield connection
     except Error as error:
-        raise DatabaseError("Ошибка при работе с соединением базы данных") from error
+        raise DatabaseError(
+            "Ошибка при работе с соединением базы данных"
+        ) from error

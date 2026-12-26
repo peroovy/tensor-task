@@ -31,8 +31,9 @@ class NodeSchema(BaseModel):
 def read_nodes(payload: str) -> list[Node]:
     """Разбирает JSON-массив узлов и возвращает список доменных моделей.
 
-    Ожидаются объекты с полями id, ParentId, Name и Type. Лишние поля, неверные типы
-    и значения вне допустимого диапазона отклоняются.
+    Ожидаются объекты с полями id, ParentId, Name и Type.
+    Лишние поля, неверные типы и значения вне допустимого
+    диапазона отклоняются.
     """
 
     nodes = TypeAdapter(list[NodeSchema]).validate_json(payload)

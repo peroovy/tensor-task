@@ -15,7 +15,9 @@ class NodeIsNotEmployeeError(Exception):
     """Узел существует, но не является сотрудником."""
 
     def __init__(self, node_id: int, node_type: NodeType) -> None:
-        """Сохраняет идентификатор и тип узла, который не является сотрудником."""
+        """Сохраняет идентификатор и тип узла,
+        который не является сотрудником.
+        """
         super().__init__()
 
         self.node_id = node_id

@@ -28,15 +28,27 @@ def test_accepts_department_under_department() -> None:
 
     nodes = [
         Node(id=1, parent_id=None, name="Office", type=NodeType.OFFICE),
-        Node(id=2, parent_id=1, name="Parent department", type=NodeType.DEPARTMENT),
-        Node(id=3, parent_id=2, name="Child department", type=NodeType.DEPARTMENT),
+        Node(
+            id=2,
+            parent_id=1,
+            name="Parent department",
+            type=NodeType.DEPARTMENT,
+        ),
+        Node(
+            id=3,
+            parent_id=2,
+            name="Child department",
+            type=NodeType.DEPARTMENT,
+        ),
     ]
 
     validate_hierarchy(nodes)
 
 
 def test_accepts_children_listed_before_their_parents() -> None:
-    """Проверяет, что порядок узлов во входном списке не влияет на валидацию."""
+    """Проверяет, что порядок узлов во входном списке
+    не влияет на валидацию.
+    """
 
     nodes = [
         Node(id=3, parent_id=2, name="Employee", type=NodeType.EMPLOYEE),
@@ -54,7 +66,9 @@ def test_accepts_siblings_with_a_shared_parent() -> None:
         Node(id=1, parent_id=None, name="Office", type=NodeType.OFFICE),
         Node(id=2, parent_id=1, name="Department", type=NodeType.DEPARTMENT),
         Node(id=3, parent_id=2, name="First employee", type=NodeType.EMPLOYEE),
-        Node(id=4, parent_id=2, name="Second employee", type=NodeType.EMPLOYEE),
+        Node(
+            id=4, parent_id=2, name="Second employee", type=NodeType.EMPLOYEE
+        ),
     ]
 
     validate_hierarchy(nodes)
@@ -68,7 +82,9 @@ def test_accepts_siblings_with_a_shared_parent() -> None:
         pytest.param((1, 2), id="multiple-root-offices"),
     ],
 )
-def test_accepts_hierarchy_without_non_root_nodes(office_ids: tuple[int, ...]) -> None:
+def test_accepts_hierarchy_without_non_root_nodes(
+    office_ids: tuple[int, ...],
+) -> None:
     """Проверяет пустой иерархии, состоящие только из корневых офисов."""
 
     nodes = [
@@ -151,10 +167,14 @@ def test_rejects_invalid_parent_child_type_pair(
 
     valid_chain = {
         1: Node(id=1, parent_id=None, name="Office", type=NodeType.OFFICE),
-        2: Node(id=2, parent_id=1, name="Department", type=NodeType.DEPARTMENT),
+        2: Node(
+            id=2, parent_id=1, name="Department", type=NodeType.DEPARTMENT
+        ),
         3: Node(id=3, parent_id=2, name="Employee", type=NodeType.EMPLOYEE),
     }
-    child = Node(id=4, parent_id=parent_id, name="Invalid child", type=child_type)
+    child = Node(
+        id=4, parent_id=parent_id, name="Invalid child", type=child_type
+    )
 
     with pytest.raises(InvalidHierarchyTypeOrderError) as exc_info:
         validate_hierarchy([*valid_chain.values(), child])
@@ -169,7 +189,9 @@ def test_rejects_invalid_parent_child_type_pair(
     ("parent_links", "cycle_ids"),
     [
         pytest.param(((2, 2),), (2,), id="department-is-its-own-parent"),
-        pytest.param(((2, 3), (3, 2)), (2, 3), id="two-departments-form-a-cycle"),
+        pytest.param(
+            ((2, 3), (3, 2)), (2, 3), id="two-departments-form-a-cycle"
+        ),
         pytest.param(
             ((4, 2), (2, 3), (3, 2)),
             (2, 3),
@@ -181,7 +203,9 @@ def test_rejects_department_cycle_even_with_valid_root_office(
     parent_links: tuple[tuple[int, int], ...],
     cycle_ids: tuple[int, ...],
 ) -> None:
-    """Проверяет отказ при цикле отделов даже при наличии корректного корневого офиса."""
+    """Проверяет отказ при цикле отделов даже при наличии
+    корректного корневого офиса.
+    """
 
     office = Node(id=1, parent_id=None, name="Office", type=NodeType.OFFICE)
     departments = [

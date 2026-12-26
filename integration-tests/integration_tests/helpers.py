@@ -8,7 +8,9 @@ from psycopg import connect
 
 
 def reset_database() -> None:
-    """Удаляет таблицы приложения, чтобы тесты не зависели от данных предыдущего запуска."""
+    """Удаляет таблицы приложения, чтобы тесты не зависели
+    от данных предыдущего запуска.
+    """
 
     with connect(
         host=os.environ["PGHOST"],
@@ -24,7 +26,9 @@ def reset_database() -> None:
 
 
 def write_nodes(path: Path, nodes: list[dict[str, object]]) -> Path:
-    """Записывает JSON-массив узлов во временный файл и возвращает путь к нему."""
+    """Записывает JSON-массив узлов во временный файл
+    и возвращает путь к нему.
+    """
 
     path.write_text(json.dumps(nodes), encoding="utf-8")
     return path
@@ -36,7 +40,8 @@ def run_cli(
     timeout: float | None = None,
     env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
-    """Запускает python -m orgtree. Подключение к БД берётся из переменных окружения.
+    """Запускает python -m orgtree. Подключение к БД берётся
+    из переменных окружения.
 
     Если передан stdin, данные отправляются процессу как pipe.
     Значения env перекрывают переменные окружения текущего процесса.

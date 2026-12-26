@@ -12,7 +12,9 @@ def exit_error(message: str) -> NoReturn:
 
 
 def exit_validation_error(error: ValidationError, title: str) -> NoReturn:
-    """Печатает заголовок и список ошибок валидации, затем завершает процесс с кодом 1."""
+    """Печатает заголовок и список ошибок валидации,
+    затем завершает процесс с кодом 1.
+    """
 
     lines = [title]
 

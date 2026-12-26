@@ -27,7 +27,9 @@ _UNAVAILABLE_DB_MESSAGE = "Не удалось подключиться к ба�
 
 
 def test_import_from_stdin_and_find_office_employees() -> None:
-    """Проверяет импорт иерархии через pipe и выборку сотрудников одного офиса."""
+    """Проверяет импорт иерархии через pipe и выборку
+    сотрудников одного офиса.
+    """
 
     imported = run_cli("import", stdin=json.dumps(_OFFICE_TREE))
     found = run_cli("find", "3")
@@ -35,11 +37,17 @@ def test_import_from_stdin_and_find_office_employees() -> None:
     assert imported.returncode == 0
     assert imported.stdout.strip() == "Импортировано узлов: 6"
     assert found.returncode == 0
-    assert sorted(found.stdout.strip().split(", ")) == ["Иванов", "Петров", "Сидоров"]
+    assert sorted(found.stdout.strip().split(", ")) == [
+        "Иванов",
+        "Петров",
+        "Сидоров",
+    ]
 
 
 def test_import_from_file_and_find_office_employees(tmp_path: Path) -> None:
-    """Проверяет импорт иерархии из файла и выборку сотрудников одного офиса."""
+    """Проверяет импорт иерархии из файла и выборку
+    сотрудников одного офиса.
+    """
 
     source = write_nodes(tmp_path / "office.json", _OFFICE_TREE)
     imported = run_cli("import", str(source))
@@ -48,7 +56,11 @@ def test_import_from_file_and_find_office_employees(tmp_path: Path) -> None:
     assert imported.returncode == 0
     assert imported.stdout.strip() == "Импортировано узлов: 6"
     assert found.returncode == 0
-    assert sorted(found.stdout.strip().split(", ")) == ["Иванов", "Петров", "Сидоров"]
+    assert sorted(found.stdout.strip().split(", ")) == [
+        "Иванов",
+        "Петров",
+        "Сидоров",
+    ]
 
 
 def test_find_includes_employees_of_nested_departments(tmp_path: Path) -> None:
@@ -60,7 +72,11 @@ def test_find_includes_employees_of_nested_departments(tmp_path: Path) -> None:
 
     assert imported.returncode == 0
     assert found.returncode == 0
-    assert sorted(found.stdout.strip().split(", ")) == ["Белова", "Крылова", "Морозов"]
+    assert sorted(found.stdout.strip().split(", ")) == [
+        "Белова",
+        "Крылова",
+        "Морозов",
+    ]
 
 
 def test_import_accepts_children_before_parents(tmp_path: Path) -> None:
@@ -85,7 +101,9 @@ def test_import_accepts_children_before_parents(tmp_path: Path) -> None:
 
 
 def test_import_overwrites_previous_data(tmp_path: Path) -> None:
-    """Проверяет, что повторный импорт полностью заменяет ранее загруженные узлы."""
+    """Проверяет, что повторный импорт полностью заменяет
+    ранее загруженные узлы.
+    """
 
     first_source = write_nodes(tmp_path / "office.json", _OFFICE_TREE)
     second_source = write_nodes(
@@ -113,7 +131,9 @@ def test_import_overwrites_previous_data(tmp_path: Path) -> None:
     ],
     ids=["missing-employee", "office", "department"],
 )
-def test_find_rejects_missing_or_non_employee(tmp_path: Path, employee_id: str, message: str) -> None:
+def test_find_rejects_missing_or_non_employee(
+    tmp_path: Path, employee_id: str, message: str
+) -> None:
     """Проверяет отказ find для отсутствующего id, офиса и отдела."""
 
     source = write_nodes(tmp_path / "office.json", _OFFICE_TREE)
@@ -151,13 +171,20 @@ def test_import_invalid_json_from_stdin_prints_error() -> None:
             json.dumps(
                 [
                     {"id": 1, "ParentId": None, "Name": "Офис", "Type": 1},
-                    {"id": 1, "ParentId": None, "Name": "Другой офис", "Type": 1},
+                    {
+                        "id": 1,
+                        "ParentId": None,
+                        "Name": "Другой офис",
+                        "Type": 1,
+                    },
                 ]
             ),
             "Обнаружен дублирующийся узел id=1",
         ),
         (
-            json.dumps([{"id": 1, "ParentId": None, "Name": "Отдел", "Type": 2}]),
+            json.dumps(
+                [{"id": 1, "ParentId": None, "Name": "Отдел", "Type": 2}]
+            ),
             "Обнаружен корневой узел с неверным типом id=1 type=2",
         ),
         (
@@ -176,7 +203,8 @@ def test_import_invalid_json_from_stdin_prints_error() -> None:
                     {"id": 2, "ParentId": 1, "Name": "Иванов", "Type": 3},
                 ]
             ),
-            "Обнаружено нарушение порядка в графе parent_id=1 parent_type=1 child_id=2 child_type=3",
+            "Обнаружено нарушение порядка в графе "
+            "parent_id=1 parent_type=1 child_id=2 child_type=3",
         ),
         (
             json.dumps(
@@ -198,7 +226,9 @@ def test_import_invalid_json_from_stdin_prints_error() -> None:
         "cycle",
     ],
 )
-def test_import_rejects_invalid_payload(tmp_path: Path, payload: str, message: str) -> None:
+def test_import_rejects_invalid_payload(
+    tmp_path: Path, payload: str, message: str
+) -> None:
     """Проверяет текстовые сообщения CLI при ошибках импорта."""
 
     source = tmp_path / "invalid.json"
@@ -214,7 +244,9 @@ def test_import_prints_error_when_database_unavailable(tmp_path: Path) -> None:
     """Проверяет сообщение CLI, если PostgreSQL недоступен при импорте."""
 
     source = write_nodes(tmp_path / "office.json", _OFFICE_TREE)
-    imported = run_cli("import", str(source), env=_UNAVAILABLE_DB_ENV, timeout=10)
+    imported = run_cli(
+        "import", str(source), env=_UNAVAILABLE_DB_ENV, timeout=10
+    )
 
     assert imported.returncode == 1
     assert _UNAVAILABLE_DB_MESSAGE in imported.stderr

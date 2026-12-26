@@ -26,7 +26,8 @@ from orgtree.infrastructure.json import read_nodes
             [Node(id=1, parent_id=0, name="O", type=NodeType.OFFICE)],
         ],
         [
-            '[{"id": 1, "ParentId": null, "Name": "O", "Type": 1}, {"id": 2, "ParentId": 1, "Name": "D", "Type": 2}]',
+            '[{"id": 1, "ParentId": null, "Name": "O", "Type": 1}, '
+            '{"id": 2, "ParentId": 1, "Name": "D", "Type": 2}]',
             [
                 Node(id=1, parent_id=None, name="O", type=NodeType.OFFICE),
                 Node(id=2, parent_id=1, name="D", type=NodeType.DEPARTMENT),
@@ -39,7 +40,9 @@ def test_read_nodes(payload: str, expected: list[Node]) -> None:
 
     actual = read_nodes(payload)
 
-    assert sorted(actual, key=lambda x: x.id) == sorted(expected, key=lambda x: x.id)
+    assert sorted(actual, key=lambda x: x.id) == sorted(
+        expected, key=lambda x: x.id
+    )
 
 
 @pytest.mark.parametrize(

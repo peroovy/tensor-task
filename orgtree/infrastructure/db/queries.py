@@ -14,9 +14,13 @@ def replace_nodes(connection: Connection, nodes: list[Node]) -> None:
     with connection.transaction(), connection.cursor() as cursor:
         cursor.execute(f"TRUNCATE TABLE {_NODES_TABLE}")
 
-        with cursor.copy(f"COPY {_NODES_TABLE} (id, parent_id, name, type) FROM STDIN") as copy:
+        with cursor.copy(
+            f"COPY {_NODES_TABLE} (id, parent_id, name, type) FROM STDIN"
+        ) as copy:
             for node in nodes:
-                copy.write_row((node.id, node.parent_id, node.name, node.type.value))
+                copy.write_row(
+                    (node.id, node.parent_id, node.name, node.type.value)
+                )
 
         cursor.execute(f"ANALYZE {_NODES_TABLE}")
 
@@ -34,13 +38,21 @@ def find_node(connection: Connection, node_id: int) -> Node | None:
         cursor.execute(query, {"id": node_id})
         row = cursor.fetchone()
 
-    return Node(id=row[0], parent_id=row[1], name=row[2], type=NodeType(row[3])) if row else None
+    return (
+        Node(id=row[0], parent_id=row[1], name=row[2], type=NodeType(row[3]))
+        if row
+        else None
+    )
 
 
-def find_office_colleagues(connection: Connection, employee_id: int) -> list[str]:
-    """Возвращает имена всех сотрудников офиса, которому принадлежит указанный сотрудник.
+def find_office_colleagues(
+    connection: Connection, employee_id: int
+) -> list[str]:
+    """Возвращает имена всех сотрудников офиса,
+    которому принадлежит указанный сотрудник.
 
-    Если узел с employee_id отсутствует или не является сотрудником, возвращает пустой список.
+    Если узел с employee_id отсутствует или не является
+    сотрудником, возвращает пустой список.
     """
 
     query = f"""

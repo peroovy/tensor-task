@@ -19,7 +19,9 @@ def apply_migrations(connection: Connection) -> None:
 
     migrations = load_migration_files(_VERSIONS_DIR)
     pending_migrations = [
-        (version_num, file_path) for version_num, file_path in migrations if version_num > current_version
+        (version_num, file_path)
+        for version_num, file_path in migrations
+        if version_num > current_version
     ]
 
     for version_num, file_path in pending_migrations:
@@ -27,7 +29,9 @@ def apply_migrations(connection: Connection) -> None:
 
 
 def _create_schema_version_table(cursor: Cursor) -> None:
-    """Создаёт таблицу schema_version и записывает нулевую версию, если строки ещё нет."""
+    """Создаёт таблицу schema_version и записывает нулевую версию,
+    если строки ещё нет.
+    """
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS schema_version (
@@ -73,7 +77,10 @@ def load_migration_files(migrations_dir: Path) -> list[tuple[int, Path]]:
         version_num = int(path.name.split("_", maxsplit=1)[0])
 
         if version_num in versions:
-            raise ValueError(f"Повторяется номер миграции {version_num}: {versions[version_num].name}, {path.name}")
+            raise ValueError(
+                f"Повторяется номер миграции {version_num}: "
+                f"{versions[version_num].name}, {path.name}"
+            )
 
         if not path.read_bytes().strip():
             raise ValueError(f"Пустой файл миграции {path.name}")
@@ -86,8 +93,11 @@ def load_migration_files(migrations_dir: Path) -> list[tuple[int, Path]]:
     return migrations
 
 
-def execute_migration(connection: Connection, version_num: int, file_path: Path) -> None:
-    """Выполняет одну SQL-миграцию в отдельной транзакции и записывает её номер.
+def execute_migration(
+    connection: Connection, version_num: int, file_path: Path
+) -> None:
+    """Выполняет одну SQL-миграцию в отдельной транзакции
+    и записывает её номер.
 
     Если SQL завершится ошибкой, откатывается только эта миграция.
 
@@ -102,4 +112,7 @@ def execute_migration(connection: Connection, version_num: int, file_path: Path)
 
     with connection.transaction(), connection.cursor() as cursor:
         cursor.execute(sql)
-        cursor.execute("UPDATE schema_version SET version_num = %s WHERE id = 1", (version_num,))
+        cursor.execute(
+            "UPDATE schema_version SET version_num = %s WHERE id = 1",
+            (version_num,),
+        )

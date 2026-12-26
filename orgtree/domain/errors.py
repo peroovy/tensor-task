@@ -9,7 +9,9 @@ class DuplicateNodeError(HierarchyError):
     """Узел с таким идентификатором уже есть в иерархии."""
 
     def __init__(self, node_id: int) -> None:
-        """Сохраняет идентификатор узла, который встретился в списке повторно."""
+        """Сохраняет идентификатор узла, который встретился
+        в списке повторно.
+        """
         super().__init__()
 
         self.node_id = node_id
@@ -19,7 +21,9 @@ class InvalidRootTypeError(HierarchyError):
     """Корневой узел не является офисом."""
 
     def __init__(self, node_id: int, node_type: NodeType) -> None:
-        """Сохраняет идентификатор и тип корневого узла, который не является офисом."""
+        """Сохраняет идентификатор и тип корневого узла,
+        который не является офисом.
+        """
         super().__init__()
 
         self.node_id = node_id
@@ -30,7 +34,9 @@ class ParentNodeNotFoundError(HierarchyError):
     """Родительский узел отсутствует в иерархии."""
 
     def __init__(self, child_id: int, parent_id: int) -> None:
-        """Сохраняет идентификаторы дочернего узла и отсутствующего родителя."""
+        """Сохраняет идентификаторы дочернего узла
+        и отсутствующего родителя.
+        """
         super().__init__()
 
         self.child_id = child_id
@@ -47,7 +53,9 @@ class InvalidHierarchyTypeOrderError(HierarchyError):
         parent_id: int,
         parent_type: NodeType,
     ) -> None:
-        """Сохраняет идентификаторы и типы узлов с недопустимой связью родитель-потомок."""
+        """Сохраняет идентификаторы и типы узлов
+        с недопустимой связью родитель-потомок.
+        """
         super().__init__()
 
         self.child_id = child_id

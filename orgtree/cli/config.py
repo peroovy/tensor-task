@@ -5,7 +5,9 @@ from orgtree.infrastructure.db.connection import DatabaseConfig
 
 
 def create_database_config(args: Namespace) -> DatabaseConfig:
-    """Собирает параметры подключения к PostgreSQL из аргументов CLI и PGPASSWORD."""
+    """Собирает параметры подключения к PostgreSQL
+    из аргументов CLI и PGPASSWORD.
+    """
 
     return DatabaseConfig(
         host=args.host,
