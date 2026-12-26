@@ -35,7 +35,7 @@ def test_import_from_stdin_and_find_office_employees() -> None:
     assert imported.returncode == 0
     assert imported.stdout.strip() == "Импортировано узлов: 6"
     assert found.returncode == 0
-    assert found.stdout.strip() == "Иванов, Сидоров, Петров"
+    assert sorted(found.stdout.strip().split(", ")) == ["Иванов", "Петров", "Сидоров"]
 
 
 def test_import_from_file_and_find_office_employees(tmp_path: Path) -> None:
@@ -48,7 +48,7 @@ def test_import_from_file_and_find_office_employees(tmp_path: Path) -> None:
     assert imported.returncode == 0
     assert imported.stdout.strip() == "Импортировано узлов: 6"
     assert found.returncode == 0
-    assert found.stdout.strip() == "Иванов, Сидоров, Петров"
+    assert sorted(found.stdout.strip().split(", ")) == ["Иванов", "Петров", "Сидоров"]
 
 
 def test_find_includes_employees_of_nested_departments(tmp_path: Path) -> None:
@@ -60,7 +60,7 @@ def test_find_includes_employees_of_nested_departments(tmp_path: Path) -> None:
 
     assert imported.returncode == 0
     assert found.returncode == 0
-    assert found.stdout.strip() == "Белова, Крылова, Морозов"
+    assert sorted(found.stdout.strip().split(", ")) == ["Белова", "Крылова", "Морозов"]
 
 
 def test_import_accepts_children_before_parents(tmp_path: Path) -> None:

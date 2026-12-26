@@ -41,7 +41,6 @@ def find_office_colleagues(connection: Connection, employee_id: int) -> list[str
     """Возвращает имена всех сотрудников офиса, которому принадлежит указанный сотрудник.
 
     Если узел с employee_id отсутствует или не является сотрудником, возвращает пустой список.
-    Имена отсортированы по id сотрудника.
     """
 
     query = f"""
@@ -72,7 +71,6 @@ def find_office_colleagues(connection: Connection, employee_id: int) -> list[str
         SELECT name
         FROM subtree
         WHERE type = %(employee)s
-        ORDER BY id
     """
     params = {
         "id": employee_id,
